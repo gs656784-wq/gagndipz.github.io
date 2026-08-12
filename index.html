@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Something For You</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Italianno&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --wine:#641f31;
+  --deep:#21161b;
+  --cream:#f7eee4;
+  --paper:#fffaf5;
+  --gold:#c79b54;
+  --gold-light:#f1d99f;
+  --red:#aa304e;
+  --pink:#df8797;
+  --text:#27191f;
+  --muted:#806d74;
+  --line:rgba(90,42,55,.16);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  min-height:100vh;
+  background:var(--cream);
+  color:var(--text);
+  font-family:"DM Sans",sans-serif;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9999;
+  opacity:.04;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+button{
+  font:inherit;
+}
+
+/* =====================================================
+   SECRET LOCK SCREEN
+===================================================== */
+
+#lockScreen{
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+
+  background:
+    radial-gradient(circle at 20% 20%,rgba(223,135,151,.12),transparent 28%),
+    radial-gradient(circle at 85% 80%,rgba(199,155,84,.12),transparent 30%),
+    linear-gradient(135deg,#faf1e8,#f0ded2);
+
+  transition:
+    opacity .8s ease,
+    visibility .8s ease;
+}
+
+#lockScreen.unlocked{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.lock-corner{
+  position:absolute;
+  width:115px;
+  height:115px;
+  border-color:var(--gold);
+  opacity:.65;
+}
+
+.lock-corner.tl{
+  top:28px;
+  left:28px;
+  border-top:1px solid;
+  border-left:1px solid;
+}
+
+.lock-corner.br{
+  bottom:28px;
+  right:28px;
+  border-bottom:1px solid;
+  border-right:1px solid;
+}
+
+.lock-card{
+  width:min(620px,100%);
+  text-align:center;
+  position:relative;
+  padding:35px 25px;
+}
+
+.lock-symbol{
+  width:82px;
+  height:82px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  margin:0 auto 30px;
+  display:grid;
+  place-items:center;
+  color:var(--wine);
+  font:42px "Cormorant Garamond";
+  box-shadow:
+    0 12px 35px rgba(76,34,47,.08);
+  animation:lockFloat 4s ease-in-out infinite;
+}
+
+@keyframes lockFloat{
+  50%{
+    transform:translateY(-7px) rotate(2deg);
+  }
+}
+
+.lock-kicker{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.30em;
+  color:var(--red);
+  margin-bottom:22px;
+  text-transform:uppercase;
+}
+
+.lock-script{
+  font:64px "Italianno";
+  color:var(--red);
+  margin-bottom:5px;
+}
+
+.lock-title{
+  font:600 clamp(65px,8vw,105px)/.76 "Cormorant Garamond";
+  letter-spacing:-.055em;
+  color:var(--text);
+}
+
+.lock-title span{
+  color:var(--red);
+}
+
+.lock-copy{
+  max-width:420px;
+  margin:30px auto 35px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.lock-label{
+  display:block;
+  margin-bottom:10px;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.24em;
+  color:#927e85;
+  text-transform:uppercase;
+}
+
+.lock-input{
+  width:min(360px,100%);
+  height:54px;
+  border:1px solid rgba(100,31,49,.22);
+  background:rgba(255,250,245,.82);
+  outline:none;
+  padding:0 18px;
+  text-align:center;
+  color:var(--wine);
+  font-size:14px;
+  letter-spacing:.14em;
+  border-radius:2px;
+  transition:.25s;
+}
+
+.lock-input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(199,155,84,.10);
+}
+
+.lock-input::placeholder{
+  color:#b2a0a5;
+  letter-spacing:.12em;
+}
+
+.lock-button{
+  margin-top:16px;
+  border:none;
+  cursor:pointer;
+  padding:16px 30px;
+  background:var(--wine);
+  color:#fffaf5;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.20em;
+  text-transform:uppercase;
+  border-radius:2px;
+  box-shadow:0 15px 35px rgba(67,25,39,.18);
+  transition:.3s ease;
+}
+
+.lock-button:hover{
+  transform:translateY(-3px);
+  background:#431422;
+}
+
+.lock-message{
+  min-height:24px;
+  margin-top:17px;
+  font-size:11px;
+  color:var(--red);
+  transition:.25s;
+}
+
+.lock-message.success{
+  color:#8a6a32;
+}
+
+.lock-footer{
+  margin-top:38px;
+  font-size:8px;
+  letter-spacing:.28em;
+  color:#9b858b;
+  text-transform:uppercase;
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+.screen{
+  min-height:100vh;
+  width:100%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:70px 35px;
+}
+
+.screen.active{
+  display:flex;
+  animation:screenIn .65s ease both;
+}
+
+@keyframes screenIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
+
+.wrap{
+  width:min(1180px,100%);
+  position:relative;
+  z-index:2;
+}
+
+.number{
+  position:absolute;
+  right:38px;
+  top:30px;
+  font-size:10px;
+  letter-spacing:.24em;
+  color:#9a858b;
+}
+
+.kicker{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--red);
+  margin-bottom:22px;
+}
+
+.dark-kicker{
+  color:var(--gold-light);
+}
+
+.display{
+  font-family:"Cormorant Garamond",serif;
+  font-weight:600;
+  font-size:clamp(75px,10vw,145px);
+  line-height:.77;
+  letter-spacing:-.055em;
+}
+
+.display span{
+  color:var(--red);
+}
+
+.rule{
+  width:75px;
+  height:1px;
+  background:var(--gold);
+  margin:27px 0;
+}
+
+.btn{
+  border:none;
+  cursor:pointer;
+  padding:16px 27px;
+  background:var(--wine);
+  color:#fffaf5;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  border-radius:2px;
+  transition:.3s ease;
+  box-shadow:0 15px 35px rgba(67,25,39,.17);
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  background:#431422;
+}
+
+.star{
+  position:fixed;
+  z-index:1;
+  color:var(--gold);
+  font-size:13px;
+  opacity:.6;
+  animation:starFloat 6s ease-in-out infinite;
+  pointer-events:none;
+}
+
+.star1{top:15%;left:8%}
+.star2{top:25%;right:9%;animation-delay:-2s}
+.star3{bottom:17%;left:14%;animation-delay:-4s}
+.star4{bottom:22%;right:17%;animation-delay:-1s}
+
+@keyframes starFloat{
+  50%{
+    transform:translateY(-12px) rotate(18deg);
+    opacity:.3;
+  }
+}
+
+
+/* =====================================================
+   01 INTRO
+===================================================== */
+
+#screen1{
+  background:
+    radial-gradient(circle at 20% 20%,rgba(223,135,151,.13),transparent 28%),
+    radial-gradient(circle at 85% 80%,rgba(199,155,84,.12),transparent 25%),
+    linear-gradient(135deg,#faf1e8,#f2e2d5);
+  text-align:center;
+}
+
+.corner{
+  position:absolute;
+  width:110px;
+  height:110px;
+  border-color:var(--gold);
+  opacity:.7;
+}
+
+.corner.tl{
+  top:25px;
+  left:25px;
+  border-top:1px solid;
+  border-left:1px solid;
+}
+
+.corner.br{
+  bottom:25px;
+  right:25px;
+  border-bottom:1px solid;
+  border-right:1px solid;
+}
+
+.intro-mark{
+  width:76px;
+  height:76px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  margin:0 auto 30px;
+  display:grid;
+  place-items:center;
+  font:38px "Cormorant Garamond";
+  color:var(--wine);
+}
+
+.intro-script{
+  font:48px "Italianno";
+  color:var(--red);
+  margin-bottom:15px;
+}
+
+.intro-copy{
+  max-width:540px;
+  margin:30px auto;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.enter-line{
+  margin-top:48px;
+  font-size:9px;
+  letter-spacing:.3em;
+  color:#9b858b;
+}
+
+
+/* =====================================================
+   02 ₹500
+===================================================== */
+
+#screen2{
+  background:
+    radial-gradient(circle at 80% 25%,rgba(199,155,84,.08),transparent 30%),
+    #21161b;
+  color:#fffaf5;
+}
+
+.fee-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:90px;
+  align-items:center;
+}
+
+.fee-title{
+  font-size:clamp(70px,8vw,120px);
+  line-height:.76;
+  letter-spacing:-.055em;
+  font-family:"Cormorant Garamond",serif;
+  font-weight:600;
+}
+
+.fee-title span{
+  color:var(--gold-light);
+}
+
+.fee-copy{
+  max-width:490px;
+  color:#c9b7bc;
+  line-height:1.9;
+  font-size:14px;
+}
+
+.price{
+  font:600 clamp(130px,16vw,220px)/.9 "Cormorant Garamond";
+  color:#f1d99f;
+  letter-spacing:-.09em;
+  position:relative;
+  z-index:2;
+}
+
+.fee-question{
+  margin-top:28px;
+  margin-bottom:38px;
+  font:52px "Italianno";
+  color:#f1d99f;
+  line-height:1;
+  position:relative;
+  z-index:5;
+  display:block;
+  text-align:center;
+  text-shadow:0 2px 12px rgba(241,217,159,.12);
+}
+
+.pay-buttons{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  min-height:55px;
+  position:relative;
+  z-index:6;
+  margin-top:5px;
+}
+
+.pay-buttons .yes-btn,
+.pay-buttons .no-btn{
+  background:#f3dca4;
+  color:#321922;
+}
+
+.no-btn.moving{
+  position:fixed;
+  z-index:5000;
+}
+
+
+/* =====================================================
+   03
+===================================================== */
+
+#screen3{
+  background:#f7eee4;
+  text-align:center;
+}
+
+.transition-script{
+  font:78px "Italianno";
+  color:var(--red);
+}
+
+.transition-title{
+  font:600 clamp(70px,9vw,120px)/.74 "Cormorant Garamond";
+}
+
+.transition-title span{
+  color:var(--red);
+}
+
+.transition-copy{
+  max-width:500px;
+  margin:28px auto 35px;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+
+/* =====================================================
+   04 MEMORY ROOM
+===================================================== */
+
+#screen4{
+  background:
+    radial-gradient(circle at 15% 15%,rgba(199,155,84,.08),transparent 25%),
+    #f7eee4;
+}
+
+.memory-title{
+  font:600 clamp(70px,8vw,115px)/.75 "Cormorant Garamond";
+  letter-spacing:-.055em;
+}
+
+.memory-title span{
+  color:var(--red);
+}
+
+.memory-grid{
+  margin-top:55px;
+  display:grid;
+  grid-template-columns:1.1fr .82fr 1fr;
+  gap:25px;
+  align-items:start;
+}
+
+.memory-photo{
+  background:#fff;
+  padding:11px;
+  box-shadow:0 20px 55px rgba(72,39,49,.12);
+  transition:.4s ease;
+}
+
+.memory-photo:nth-child(2){
+  margin-top:55px;
+  transform:rotate(1deg);
+}
+
+.memory-photo:nth-child(3){
+  margin-top:15px;
+  transform:rotate(-1deg);
+}
+
+.memory-photo img{
+  display:block;
+  width:100%;
+  height:420px;
+  object-fit:cover;
+}
+
+.memory-photo:nth-child(2) img{
+  height:350px;
+}
+
+.memory-photo:nth-child(3) img{
+  height:385px;
+}
+
+.memory-photo:hover{
+  transform:translateY(-8px) rotate(0);
+}
+
+
+/* =====================================================
+   05 QUIZ
+===================================================== */
+
+#screen5{
+  background:
+    radial-gradient(circle at 10% 80%,rgba(217,106,126,.08),transparent 25%),
+    #f2e3d8;
+}
+
+.quiz-layout{
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:75px;
+  align-items:center;
+}
+
+.quiz-script{
+  font:70px "Italianno";
+  color:var(--red);
+}
+
+.quiz-heading{
+  font:600 clamp(60px,7vw,100px)/.76 "Cormorant Garamond";
+  letter-spacing:-.05em;
+}
+
+.quiz-heading span{
+  color:var(--red);
+}
+
+.quiz-note{
+  margin-top:25px;
+  color:var(--muted);
+  line-height:1.8;
+  font-size:13px;
+}
+
+.quiz-card{
+  background:var(--paper);
+  padding:48px;
+  box-shadow:0 30px 75px rgba(69,39,48,.12);
+}
+
+.quiz-card h3{
+  font:600 42px/1.02 "Cormorant Garamond";
+  margin-bottom:28px;
+}
+
+.option{
+  width:100%;
+  border:1px solid var(--line);
+  background:transparent;
+  padding:18px 20px;
+  margin:6px 0;
+  text-align:left;
+  cursor:pointer;
+  color:var(--text);
+  transition:.25s;
+}
+
+.option:hover{
+  background:#f8e5e6;
+  border-color:#d78a9a;
+  transform:translateX(5px);
+}
+
+.quiz-feedback{
+  height:25px;
+  margin-top:15px;
+  color:var(--red);
+  font-size:12px;
+  font-weight:600;
+}
+
+
+/* =====================================================
+   06 GIFTS
+===================================================== */
+
+#screen6{
+  background:
+    radial-gradient(circle at 50% 20%,rgba(199,155,84,.1),transparent 30%),
+    #f4e7dc;
+}
+
+.gift-title{
+  text-align:center;
+}
+
+.gift-title h2{
+  font:600 clamp(65px,8vw,115px)/.75 "Cormorant Garamond";
+  letter-spacing:-.055em;
+}
+
+.gift-title h2 span{
+  color:var(--red);
+}
+
+.gift-title p{
+  margin:25px auto 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.gift-grid{
+  width:min(900px,100%);
+  margin:65px auto 0;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:42px 28px;
+}
+
+.gift-box{
+  height:135px;
+  position:relative;
+  cursor:pointer;
+  transition:.35s ease;
+  filter:drop-shadow(0 15px 8px rgba(62,28,39,.15));
+}
+
+.gift-box:hover{
+  transform:translateY(-10px) scale(1.06)!important;
+}
+
+.box-body{
+  position:absolute;
+  width:72px;
+  height:61px;
+  bottom:5px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#711e36,#a8324f,#671b31);
+  border-radius:2px;
+}
+
+.box-lid{
+  position:absolute;
+  width:85px;
+  height:19px;
+  bottom:60px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#61172d,#a8324f,#61172d);
+  border-radius:2px;
+  z-index:3;
+  transition:.45s ease;
+}
+
+.gift-box.opening .box-lid{
+  transform:translateX(-50%) translateY(-35px) rotate(-7deg);
+}
+
+.ribbon-v{
+  position:absolute;
+  width:9px;
+  height:61px;
+  bottom:5px;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#c1954f,#f0d69b,#c1954f);
+  z-index:4;
+}
+
+.ribbon-h{
+  position:absolute;
+  width:85px;
+  height:7px;
+  bottom:34px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#d9b46c;
+  z-index:5;
+}
+
+.bow{
+  position:absolute;
+  width:27px;
+  height:19px;
+  border:4px solid #c79b54;
+  top:5px;
+  z-index:7;
+}
+
+.bow.left{
+  left:calc(50% - 21px);
+  transform:rotate(-28deg);
+}
+
+.bow.right{
+  left:calc(50% - 5px);
+  transform:rotate(28deg);
+}
+
+.knot{
+  position:absolute;
+  width:11px;
+  height:11px;
+  background:#e6c987;
+  border-radius:50%;
+  left:50%;
+  top:12px;
+  transform:translateX(-50%);
+  z-index:8;
+}
+
+.gift-box:nth-child(2){transform:translateY(8px) scale(.93)}
+.gift-box:nth-child(3){transform:translateY(-8px) scale(1.03)}
+.gift-box:nth-child(4){transform:translateY(5px) scale(.91)}
+.gift-box:nth-child(5){transform:translateY(-12px)}
+.gift-box:nth-child(6){transform:translateY(7px) scale(.95)}
+.gift-box:nth-child(7){transform:translateY(-7px) scale(1.04)}
+.gift-box:nth-child(8){transform:translateY(10px) scale(.91)}
+.gift-box:nth-child(9){transform:translateY(-8px) scale(.97)}
+.gift-box:nth-child(10){transform:translateY(5px) scale(1.02)}
+
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:4000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+  background:rgba(28,17,22,.62);
+  backdrop-filter:blur(10px);
+}
+
+.hidden{
+  display:none!important;
+}
+
+.modal-card{
+  width:min(620px,100%);
+  background:var(--paper);
+  padding:30px;
+  text-align:center;
+  position:relative;
+  box-shadow:0 35px 100px rgba(0,0,0,.3);
+  animation:modalPop .45s cubic-bezier(.2,1.25,.4,1);
+}
+
+@keyframes modalPop{
+  from{
+    opacity:0;
+    transform:scale(.88) translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
+
+.close{
+  position:absolute;
+  top:15px;
+  right:15px;
+  width:40px;
+  height:40px;
+  background:white;
+  border:1px solid var(--line);
+  cursor:pointer;
+  color:var(--wine);
+  font-size:21px;
+}
+
+.reaction{
+  width:min(320px,80vw);
+  height:290px;
+  object-fit:contain;
+  display:block;
+  margin:auto;
+}
+
+.modal-card h3{
+  font:600 45px/1 "Cormorant Garamond";
+  margin:15px 0;
+}
+
+.modal-text{
+  color:var(--muted);
+  line-height:1.8;
+  max-width:450px;
+  margin:0 auto 25px;
+}
+
+
+/* =====================================================
+   07 FOUND
+===================================================== */
+
+#screen7{
+  background:
+    radial-gradient(circle at 50% 35%,rgba(199,155,84,.13),transparent 32%),
+    #f7eee4;
+  text-align:center;
+}
+
+.found-circle{
+  width:145px;
+  height:145px;
+  border-radius:50%;
+  background:var(--wine);
+  color:var(--gold-light);
+  display:grid;
+  place-items:center;
+  margin:0 auto 28px;
+  font:75px "Cormorant Garamond";
+  box-shadow:0 25px 60px rgba(70,25,39,.18);
+}
+
+.found-title{
+  font:600 clamp(65px,8vw,110px)/.75 "Cormorant Garamond";
+}
+
+.found-title span{
+  color:var(--red);
+}
+
+.found-copy{
+  max-width:520px;
+  margin:28px auto 35px;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+
+/* =====================================================
+   FINAL LETTER
+===================================================== */
+
+.final-modal{
+  width:min(900px,100%);
+  max-height:90vh;
+  overflow:auto;
+  background:#fffaf5;
+  padding:70px 65px;
+  text-align:center;
+  position:relative;
+  box-shadow:0 40px 110px rgba(0,0,0,.35);
+  animation:modalPop .55s cubic-bezier(.2,1.25,.4,1);
+}
+
+.final-kicker{
+  font-size:10px;
+  letter-spacing:.3em;
+  font-weight:700;
+  color:var(--red);
+  margin-bottom:35px;
+}
+
+.countdown{
+  font:150px/.8 "Cormorant Garamond";
+  color:var(--red);
+}
+
+.final-script{
+  font:65px "Italianno";
+  color:var(--red);
+  margin-bottom:20px;
+}
+
+.letter{
+  max-width:650px;
+  margin:0 auto;
+  font-family:"Cormorant Garamond",serif;
+  font-size:23px;
+  line-height:1.55;
+  color:#5f4b53;
+}
+
+.letter strong{
+  color:var(--wine);
+}
+
+.letter-ending{
+  margin-top:35px;
+  font:35px "Italianno";
+  color:var(--red);
+}
+
+
+/* =====================================================
+   08 STYLISH SOLO PHOTO GALLERY
+===================================================== */
+
+#screen8{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(199,155,84,.14),transparent 25%),
+    radial-gradient(circle at 85% 80%,rgba(170,48,78,.08),transparent 30%),
+    #f4e7dc;
+  padding:80px 35px 100px;
+  display:none;
+  align-items:flex-start;
+}
+
+#screen8.active{
+  display:block;
+}
+
+.gallery-wrap{
+  width:min(1350px,100%);
+  margin:auto;
+}
+
+.gallery-header{
+  text-align:center;
+  margin-bottom:65px;
+}
+
+.gallery-script{
+  font:72px "Italianno";
+  color:var(--red);
+  margin-bottom:5px;
+}
+
+.gallery-title{
+  font:600 clamp(70px,9vw,125px)/.75 "Cormorant Garamond";
+  letter-spacing:-.055em;
+}
+
+.gallery-title span{
+  color:var(--red);
+}
+
+.gallery-subtitle{
+  margin:25px auto 0;
+  color:var(--muted);
+  font-size:13px;
+  letter-spacing:.03em;
+}
+
+
+/* Stylish editorial layout */
+
+.gallery{
+  width:min(1200px,100%);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:90px;
+  gap:22px;
+  position:relative;
+  padding:25px 10px 50px;
+}
+
+.gallery-item{
+  position:relative;
+  width:100%;
+  height:100%;
+  padding:8px;
+  background:#fffdf9;
+  border:1px solid rgba(113,72,82,.12);
+  box-shadow:
+    0 18px 35px rgba(73,43,52,.13),
+    0 3px 8px rgba(73,43,52,.07);
+  overflow:hidden;
+  opacity:0;
+  animation:luxuryPhotoIn .8s cubic-bezier(.2,.8,.2,1) forwards;
+  transition:
+    transform .45s cubic-bezier(.2,.8,.2,1),
+    box-shadow .45s ease,
+    z-index .2s;
+}
+
+.gallery-item:nth-child(1){
+  grid-column:span 4;
+  grid-row:span 5;
+  transform:rotate(-1.5deg);
+  animation-delay:.05s;
+}
+
+.gallery-item:nth-child(2){
+  grid-column:span 3;
+  grid-row:span 4;
+  transform:rotate(1.2deg);
+  animation-delay:.12s;
+}
+
+.gallery-item:nth-child(3){
+  grid-column:span 5;
+  grid-row:span 6;
+  transform:rotate(-.6deg);
+  animation-delay:.19s;
+}
+
+.gallery-item:nth-child(4){
+  grid-column:span 3;
+  grid-row:span 5;
+  transform:rotate(1.4deg);
+  animation-delay:.26s;
+}
+
+.gallery-item:nth-child(5){
+  grid-column:span 5;
+  grid-row:span 4;
+  transform:rotate(-1deg);
+  animation-delay:.33s;
+}
+
+.gallery-item:nth-child(6){
+  grid-column:span 4;
+  grid-row:span 5;
+  transform:rotate(.8deg);
+  animation-delay:.40s;
+}
+
+.gallery-item:nth-child(7){
+  grid-column:span 5;
+  grid-row:span 6;
+  transform:rotate(-1.1deg);
+  animation-delay:.47s;
+}
+
+.gallery-item:nth-child(8){
+  grid-column:span 3;
+  grid-row:span 4;
+  transform:rotate(1.3deg);
+  animation-delay:.54s;
+}
+
+.gallery-item:nth-child(9){
+  grid-column:span 4;
+  grid-row:span 5;
+  transform:rotate(-.7deg);
+  animation-delay:.61s;
+}
+
+.gallery-item:nth-child(10){
+  grid-column:span 5;
+  grid-row:span 5;
+  transform:rotate(1deg);
+  animation-delay:.68s;
+}
+
+.gallery-item:nth-child(11){
+  grid-column:span 3;
+  grid-row:span 4;
+  transform:rotate(-1.2deg);
+  animation-delay:.75s;
+}
+
+.gallery-item:nth-child(12){
+  grid-column:span 4;
+  grid-row:span 5;
+  transform:rotate(.8deg);
+  animation-delay:.82s;
+}
+
+.gallery-item img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:cover;
+  transition:
+    transform .6s cubic-bezier(.2,.8,.2,1),
+    filter .5s ease;
+}
+
+.gallery-item::after{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(255,255,255,.55);
+  pointer-events:none;
+}
+
+.gallery-item::before{
+  content:"✦";
+  position:absolute;
+  z-index:5;
+  right:16px;
+  bottom:13px;
+  width:25px;
+  height:25px;
+  display:grid;
+  place-items:center;
+  color:#f5dfae;
+  background:rgba(75,30,43,.72);
+  border-radius:50%;
+  font-size:10px;
+  opacity:.85;
+  backdrop-filter:blur(5px);
+}
+
+.gallery-item:hover{
+  z-index:20;
+  transform:
+    rotate(0deg)
+    translateY(-12px)
+    scale(1.035)!important;
+
+  box-shadow:
+    0 35px 65px rgba(73,43,52,.22),
+    0 8px 18px rgba(73,43,52,.12);
+}
+
+.gallery-item:hover img{
+  transform:scale(1.055);
+}
+
+@keyframes luxuryPhotoIn{
+
+  0%{
+    opacity:0;
+    transform:
+      translateY(45px)
+      scale(.94)
+      rotate(0deg);
+  }
+
+  70%{
+    opacity:1;
+  }
+
+  100%{
+    opacity:1;
+  }
+
+}
+
+.gallery::before{
+  content:"✦";
+  position:absolute;
+  left:-20px;
+  top:80px;
+  color:#c79b54;
+  font-size:18px;
+  opacity:.55;
+  animation:galleryFloat 5s ease-in-out infinite;
+}
+
+.gallery::after{
+  content:"✧";
+  position:absolute;
+  right:-15px;
+  bottom:120px;
+  color:#b77a89;
+  font-size:24px;
+  opacity:.5;
+  animation:galleryFloat 6s ease-in-out infinite reverse;
+}
+
+@keyframes galleryFloat{
+  50%{
+    transform:translateY(-14px) rotate(15deg);
+  }
+}
+
+.gallery-end{
+  text-align:center;
+  padding-top:75px;
+}
+
+.gallery-end-script{
+  font:48px "Italianno";
+  color:var(--red);
+}
+
+.gallery-end p{
+  margin-top:12px;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:.05em;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:850px){
+
+  .screen{
+    padding:70px 20px;
+  }
+
+  .number{
+    right:20px;
+    top:22px;
+  }
+
+  .fee-layout,
+  .quiz-layout{
+    grid-template-columns:1fr;
+    gap:45px;
+    text-align:center;
+  }
+
+  .fee-copy{
+    margin:auto;
+  }
+
+  .rule{
+    margin:25px auto;
+  }
+
+  .pay-buttons{
+    justify-content:center;
+  }
+
+  .memory-grid{
+    grid-template-columns:1fr;
+    max-width:600px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .memory-photo,
+  .memory-photo:nth-child(2),
+  .memory-photo:nth-child(3){
+    margin:15px 0;
+    transform:none;
+  }
+
+  .memory-photo img,
+  .memory-photo:nth-child(2) img,
+  .memory-photo:nth-child(3) img{
+    height:380px;
+  }
+
+  .gift-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:35px 10px;
+  }
+
+  .final-modal{
+    padding:55px 25px;
+  }
+
+  .gallery{
+    grid-template-columns:repeat(6,1fr);
+    grid-auto-rows:85px;
+    gap:15px;
+    padding:15px 5px 40px;
+  }
+
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(3),
+  .gallery-item:nth-child(7),
+  .gallery-item:nth-child(10){
+    grid-column:span 4;
+  }
+
+  .gallery-item:nth-child(2),
+  .gallery-item:nth-child(4),
+  .gallery-item:nth-child(6),
+  .gallery-item:nth-child(8),
+  .gallery-item:nth-child(9),
+  .gallery-item:nth-child(11),
+  .gallery-item:nth-child(12){
+    grid-column:span 3;
+  }
+
+}
+
+@media(max-width:550px){
+
+  .lock-script{
+    font-size:54px;
+  }
+
+  .lock-title{
+    font-size:68px;
+  }
+
+  .lock-copy{
+    font-size:12px;
+  }
+
+  .display{
+    font-size:66px;
+  }
+
+  .fee-title{
+    font-size:68px;
+  }
+
+  .price{
+    font-size:130px;
+  }
+
+  .fee-question{
+    font-size:42px;
+    margin-top:24px;
+  }
+
+  .pay-buttons{
+    gap:10px;
+  }
+
+  .gift-grid{
+    gap:28px 0;
+  }
+
+  .gift-box,
+  .gift-box:nth-child(n){
+    transform:scale(.82);
+  }
+
+  .quiz-card{
+    padding:30px 20px;
+  }
+
+  .quiz-card h3{
+    font-size:35px;
+  }
+
+  .letter{
+    font-size:20px;
+  }
+
+  .final-script{
+    font-size:52px;
+  }
+
+  .gallery{
+    grid-template-columns:repeat(2,1fr);
+    grid-auto-rows:150px;
+    gap:13px;
+  }
+
+  .gallery-item:nth-child(n){
+    grid-column:span 1;
+    grid-row:span 2;
+    transform:none;
+  }
+
+  .gallery-item:nth-child(3n){
+    grid-row:span 3;
+  }
+
+  .gallery-item:hover{
+    transform:
+      translateY(-6px)
+      scale(1.025)!important;
+  }
+
+  .gallery-script{
+    font-size:58px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     SECRET ENTRY
+===================================================== -->
+
+<div id="lockScreen">
+
+  <div class="lock-corner tl"></div>
+  <div class="lock-corner br"></div>
+
+  <div class="star star1">✦</div>
+  <div class="star star2">✧</div>
+  <div class="star star3">✦</div>
+  <div class="star star4">✧</div>
+
+  <div class="lock-card">
+
+    <div class="lock-symbol">
+      ♡
+    </div>
+
+    <div class="lock-kicker">
+      A LITTLE SECRET
+    </div>
+
+    <div class="lock-script">
+      just for you
+    </div>
+
+    <h1 class="lock-title">
+      This little world<br>
+      <span>is only for you.</span>
+    </h1>
+
+    <p class="lock-copy">
+      There is a secret word hiding somewhere
+      between us.
+      <br>
+      If you know it, you may enter. ♡
+    </p>
+
+    <label
+      class="lock-label"
+      for="secretInput">
+      ENTER THE SECRET
+    </label>
+
+    <input
+      id="secretInput"
+      class="lock-input"
+      type="password"
+      placeholder="your secret..."
+      autocomplete="off"
+      spellcheck="false">
+
+    <br>
+
+    <button
+      class="lock-button"
+      onclick="unlockWebsite()">
+      UNLOCK →
+    </button>
+
+    <div
+      class="lock-message"
+      id="lockMessage">
+    </div>
+
+    <div class="lock-footer">
+      SOME THINGS ARE WORTH FINDING
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- MUSIC ONLY STARTS ON FINAL GALLERY -->
+
+<audio
+  id="birthdaySong"
+  src="song.mp3"
+  loop
+  preload="auto">
+</audio>
+
+
+<!-- =====================================================
+     01 INTRO
+===================================================== -->
+
+<section class="screen active" id="screen1">
+
+  <div class="corner tl"></div>
+  <div class="corner br"></div>
+
+  <div class="number">01 / 08</div>
+
+  <div class="wrap" style="text-align:center">
+
+    <div class="intro-mark">
+      S
+    </div>
+
+    <div class="kicker">
+      A LITTLE SOMETHING FOR YOU
+    </div>
+
+    <div class="intro-script">
+      made with a little mischief
+    </div>
+
+    <h1 class="display">
+      Hey,<br>
+      <span>Birthday Girl.</span>
+    </h1>
+
+    <p class="intro-copy">
+      I could have just said “Happy Birthday”
+      like a normal person.
+      Obviously, I chose the unnecessarily
+      complicated option instead.
+    </p>
+
+    <button
+      class="btn"
+      onclick="goTo(2)">
+      Enter the surprise →
+    </button>
+
+    <div class="enter-line">
+      TAKE YOUR TIME · THERE ARE A FEW SECRETS AHEAD
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     02 ₹500
+===================================================== -->
+
+<section class="screen" id="screen2">
+
+  <div class="number" style="color:#9a858b">
+    02 / 08
+  </div>
+
+  <div class="wrap fee-layout">
+
+    <div>
+
+      <div class="kicker dark-kicker">
+        LEVEL 01 · VERY SERIOUS BUSINESS
+      </div>
+
+      <h2 class="fee-title">
+        Before you<br>
+        <span>enter...</span>
+      </h2>
+
+      <div class="rule"></div>
+
+      <p class="fee-copy">
+        There is a tiny entry fee.
+        Non-negotiable.
+        Completely official.
+        Definitely not a scam.
+      </p>
+
+    </div>
+
+    <div style="text-align:center">
+
+      <div class="price">
+        ₹500
+      </div>
+
+      <div class="fee-question">
+        daoge ke nhi?
+      </div>
+
+      <div class="pay-buttons">
+
+        <button
+          class="btn yes-btn"
+          onclick="goTo(3)">
+          YES
+        </button>
+
+        <button
+          class="btn no-btn"
+          id="noButton">
+          NO
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     03
+===================================================== -->
+
+<section class="screen" id="screen3">
+
+  <div class="number">
+    03 / 08
+  </div>
+
+  <div class="wrap" style="text-align:center">
+
+    <div class="kicker">
+      PAYMENT · EMOTIONALLY RECEIVED
+    </div>
+
+    <div class="transition-script">
+      relax...
+    </div>
+
+    <h2 class="transition-title">
+      It was a<br>
+      <span>joke.</span>
+    </h2>
+
+    <p class="transition-copy">
+      Your ₹500 is safe.
+      <br>
+      For now.
+      <br><br>
+      But you did just unlock the next part.
+    </p>
+
+    <button
+      class="btn"
+      onclick="goTo(4)">
+      Continue →
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     04 MEMORY ROOM
+===================================================== -->
+
+<section class="screen" id="screen4">
+
+  <div class="number">
+    04 / 08
+  </div>
+
+  <div class="wrap">
+
+    <div class="kicker">
+      A FEW THINGS WORTH REMEMBERING
+    </div>
+
+    <h2 class="memory-title">
+      The<br>
+      <span>memory room.</span>
+    </h2>
+
+    <div class="memory-grid">
+
+      <div class="memory-photo">
+        <img
+          src="memories/memory1.jpg"
+          alt="Memory 1">
+      </div>
+
+      <div class="memory-photo">
+        <img
+          src="memories/memory2.jpg"
+          alt="Memory 2">
+      </div>
+
+      <div class="memory-photo">
+        <img
+          src="memories/memory3.jpg"
+          alt="Memory 3">
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:55px">
+
+      <button
+        class="btn"
+        onclick="goTo(5)">
+        Continue →
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     05 QUIZ
+===================================================== -->
+
+<section class="screen" id="screen5">
+
+  <div class="number">
+    05 / 08
+  </div>
+
+  <div class="wrap quiz-layout">
+
+    <div>
+
+      <div class="kicker">
+        LEVEL 02 · KNOW ME?
+      </div>
+
+      <div class="quiz-script">
+        one question...
+      </div>
+
+      <h2 class="quiz-heading">
+        How well<br>
+        do you <span>know me?</span>
+      </h2>
+
+      <p class="quiz-note">
+        Think carefully.
+        This one actually matters. ❤️
+      </p>
+
+    </div>
+
+    <div class="quiz-card">
+
+      <div class="kicker">
+        ONE QUESTION
+      </div>
+
+      <h3>
+        Tahnu ki lgda mai tahnu kde dhokha de skda?
+      </h3>
+
+      <button
+        class="option"
+        onclick="answerQuiz(false)">
+        A. Haa, de skda
+      </button>
+
+      <button
+        class="option"
+        onclick="answerQuiz(true)">
+        B. Never
+      </button>
+
+      <button
+        class="option"
+        onclick="answerQuiz(false)">
+        C. Pta nhi
+      </button>
+
+      <div
+        class="quiz-feedback"
+        id="quizFeedback">
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     06 GIFTS
+===================================================== -->
+
+<section class="screen" id="screen6">
+
+  <div class="number">
+    06 / 08
+  </div>
+
+  <div class="wrap">
+
+    <div class="gift-title">
+
+      <div class="kicker">
+        LEVEL 03 · CHOOSE CAREFULLY
+      </div>
+
+      <h2>
+        Which gift<br>
+        <span>is yours?</span>
+      </h2>
+
+      <p>
+        Ten boxes. One correct.
+        <br>
+        No labels. Find it yourself.
+      </p>
+
+    </div>
+
+    <div
+      class="gift-grid"
+      id="giftGrid">
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     WRONG GIFT
+===================================================== -->
+
+<div
+  class="modal hidden"
+  id="wrongModal">
+
+  <div class="modal-card">
+
+    <button
+      class="close"
+      onclick="closeModal('wrongModal')">
+      ×
+    </button>
+
+    <img
+      class="reaction"
+      id="reactionImage"
+      src=""
+      alt="Reaction">
+
+    <div class="kicker">
+      NOT THIS ONE
+    </div>
+
+    <h3 id="wrongTitle">
+      Nice try.
+    </h3>
+
+    <p
+      class="modal-text"
+      id="wrongText">
+      Wrong gift. Try another one.
+    </p>
+
+    <button
+      class="btn"
+      onclick="closeModal('wrongModal')">
+      Try another →
+    </button>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     07 FOUND
+===================================================== -->
+
+<section class="screen" id="screen7">
+
+  <div class="number">
+    07 / 08
+  </div>
+
+  <div class="wrap" style="text-align:center">
+
+    <div class="found-circle">
+      ✓
+    </div>
+
+    <div class="kicker">
+      YOU FOUND IT
+    </div>
+
+    <h2 class="found-title">
+      You actually<br>
+      <span>found the one.</span>
+    </h2>
+
+    <p class="found-copy">
+      Ten boxes.
+      One correct answer.
+      <br>
+      And somehow you made it through.
+    </p>
+
+    <button
+      class="btn"
+      onclick="openFinalLetter()">
+      Open the final surprise →
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL LETTER
+===================================================== -->
+
+<div
+  class="modal hidden"
+  id="finalModal">
+
+  <div class="final-modal">
+
+    <button
+      class="close"
+      onclick="closeModal('finalModal')">
+      ×
+    </button>
+
+    <div id="countdownArea">
+
+      <div class="final-kicker">
+        ONE LAST THING
+      </div>
+
+      <div
+        class="countdown"
+        id="countdown">
+        3
+      </div>
+
+    </div>
+
+
+    <div
+      id="letterArea"
+      class="hidden">
+
+      <div class="final-kicker">
+        ONE LAST THING
+      </div>
+
+      <div class="final-script">
+        Meri Pyari Jaan
+      </div>
+
+      <div class="letter">
+
+        <p>
+          If I could give you one thing today,
+          it would be the ability to see yourself
+          through my eyes — so you could know
+          just how deeply, endlessly, and genuinely
+          you are loved.
+        </p>
+
+        <br>
+
+        <p>
+          Thank you for being a part of my life,
+          for all the little moments that became
+          my favourite memories,
+          and for simply being <em>you</em>.
+        </p>
+
+        <br>
+
+        <p>
+          I don’t know what the future holds,
+          but I know one thing —
+          <strong>
+            I will always choose you,
+            in every version of life.
+          </strong>
+        </p>
+
+      </div>
+
+      <div class="letter-ending">
+        Happy Birthday Savuu ❤️
+      </div>
+
+      <div
+        style="
+          margin-top:20px;
+          color:#806d74;
+          font:28px 'Italianno';
+        ">
+        You are, and always will be,
+        one of the most beautiful parts
+        of my story.
+      </div>
+
+      <div style="margin-top:40px">
+
+        <button
+          class="btn"
+          onclick="openGallery()">
+          See something special →
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     08 FINAL SOLO PHOTO GALLERY
+===================================================== -->
+
+<section
+  class="screen"
+  id="screen8">
+
+  <div class="number">
+    08 / 08
+  </div>
+
+  <div class="gallery-wrap">
+
+    <div class="gallery-header">
+
+      <div class="kicker">
+        JUST A FEW OF MY FAVOURITE PICTURES OF YOU
+      </div>
+
+      <div class="gallery-script">
+        the girl behind the smile
+      </div>
+
+      <h2 class="gallery-title">
+        A little collection<br>
+        <span>of moments I adore.</span>
+      </h2>
+
+      <p class="gallery-subtitle">
+        Because you deserve to be celebrated — not just today, but always.
+      </p>
+
+    </div>
+
+
+    <div class="gallery">
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo1.jpg"
+          alt="Her memory 1">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo2.jpg"
+          alt="Her memory 2">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo3.jpg"
+          alt="Her memory 3">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo4.jpg"
+          alt="Her memory 4">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo5.jpg"
+          alt="Her memory 5">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo6.jpg"
+          alt="Her memory 6">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo7.jpg"
+          alt="Her memory 7">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo8.jpg"
+          alt="Her memory 8">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo9.jpg"
+          alt="Her memory 9">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo10.jpg"
+          alt="Her memory 10">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo11.jpg"
+          alt="Her memory 11">
+      </div>
+
+      <div class="gallery-item">
+        <img
+          src="gallery/photo12.jpg"
+          alt="Her memory 12">
+      </div>
+
+    </div>
+
+
+    <div class="gallery-end">
+
+      <div class="gallery-end-script">
+        Happy Birthday, Savuu ❤️
+      </div>
+
+      <p>
+        SOME MEMORIES DESERVE TO STAY FOREVER.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<script>
+
+/* =====================================================
+   SECRET PASSWORD
+===================================================== */
+
+const SECRET_PASSWORD = "GS_FOREVER";
+
+const lockScreen =
+  document.getElementById("lockScreen");
+
+const secretInput =
+  document.getElementById("secretInput");
+
+const lockMessage =
+  document.getElementById("lockMessage");
+
+
+function unlockWebsite(){
+
+  const entered =
+    secretInput.value.trim();
+
+  if(entered === SECRET_PASSWORD){
+
+    lockMessage.innerText =
+      "Unlocking your little world... ♡";
+
+    lockMessage.classList.add(
+      "success"
+    );
+
+    secretInput.disabled = true;
+
+    setTimeout(function(){
+
+      lockScreen.classList.add(
+        "unlocked"
+      );
+
+      document.body.style.overflow = "";
+
+    },700);
+
+  }else{
+
+    lockMessage.innerText =
+      "Not quite... try again. ♡";
+
+    lockMessage.classList.remove(
+      "success"
+    );
+
+    secretInput.value = "";
+
+    secretInput.focus();
+
+    secretInput.animate(
+      [
+        {transform:"translateX(0)"},
+        {transform:"translateX(-7px)"},
+        {transform:"translateX(7px)"},
+        {transform:"translateX(-5px)"},
+        {transform:"translateX(0)"}
+      ],
+      {
+        duration:350
+      }
+    );
+
+  }
+
+}
+
+
+/* ENTER KEY */
+
+secretInput.addEventListener(
+  "keydown",
+  function(event){
+
+    if(event.key === "Enter"){
+
+      unlockWebsite();
+
+    }
+
+  }
+);
+
+
+/* =====================================================
+   MUSIC
+   ONLY FINAL GALLERY
+===================================================== */
+
+const music =
+  document.getElementById(
+    "birthdaySong"
+  );
+
+let musicStarted = false;
+
+
+/* =====================================================
+   PAGE NAVIGATION
+===================================================== */
+
+let currentScreen = 1;
+
+function goTo(number){
+
+  const current =
+    document.getElementById(
+      "screen" + currentScreen
+    );
+
+  const next =
+    document.getElementById(
+      "screen" + number
+    );
+
+  if(!next) return;
+
+  current.classList.remove(
+    "active"
+  );
+
+  next.classList.add(
+    "active"
+  );
+
+  currentScreen = number;
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+}
+
+
+/* =====================================================
+   ₹500 NO BUTTON
+===================================================== */
+
+const noButton =
+  document.getElementById(
+    "noButton"
+  );
+
+let noMoves = 0;
+
+const noTexts = [
+  "NO",
+  "NOPE",
+  "TRY AGAIN",
+  "CATCH ME",
+  "STILL NO?",
+  "NICE TRY",
+  "OKAY FINE"
+];
+
+
+function moveNoButton(){
+
+  noMoves++;
+
+  if(noMoves >= 7){
+
+    noButton.classList.remove(
+      "moving"
+    );
+
+    noButton.style.position =
+      "relative";
+
+    noButton.style.left = "";
+    noButton.style.top = "";
+
+    noButton.innerText =
+      "OKAY FINE";
+
+    noButton.onclick =
+      function(){
+
+        goTo(3);
+
+      };
+
+    noButton.onmouseenter = null;
+
+    return;
+
+  }
+
+
+  noButton.innerText =
+    noTexts[
+      Math.min(
+        noMoves,
+        noTexts.length - 1
+      )
+    ];
+
+
+  noButton.classList.add(
+    "moving"
+  );
+
+
+  const padding = 20;
+
+  const maxX =
+    window.innerWidth -
+    noButton.offsetWidth -
+    padding;
+
+  const maxY =
+    window.innerHeight -
+    noButton.offsetHeight -
+    padding;
+
+
+  const x =
+    Math.max(
+      padding,
+      Math.random() * maxX
+    );
+
+  const y =
+    Math.max(
+      padding,
+      Math.random() * maxY
+    );
+
+
+  noButton.style.left =
+    x + "px";
+
+  noButton.style.top =
+    y + "px";
+
+}
+
+
+noButton.addEventListener(
+  "mouseenter",
+  moveNoButton
+);
+
+noButton.addEventListener(
+  "click",
+  function(e){
+
+    if(noMoves < 7){
+
+      e.preventDefault();
+
+      moveNoButton();
+
+    }
+
+  }
+);
+
+
+/* =====================================================
+   QUIZ
+===================================================== */
+
+function answerQuiz(correct){
+
+  const feedback =
+    document.getElementById(
+      "quizFeedback"
+    );
+
+
+  if(correct){
+
+    feedback.innerText =
+      "Never. That's the answer. ❤️";
+
+    setTimeout(
+      function(){
+
+        goTo(6);
+
+      },
+      850
+    );
+
+  }else{
+
+    feedback.innerText =
+      "Really? Think again. 😭";
+
+  }
+
+}
+
+
+/* =====================================================
+   GIFTS
+===================================================== */
+
+const reactionFiles = [
+  "angry.png",
+  "laugh.png",
+  "love.png",
+  "sad.png",
+  "shh.png",
+  "shocked.png",
+  "sleep.png",
+  "thinking.png",
+  "wink.png"
+];
+
+const reactions = [
+
+  [
+    "WRONG ONE 😭",
+    "You really chose this one? Try again."
+  ],
+
+  [
+    "HAHAHA!",
+    "That was confidently wrong."
+  ],
+
+  [
+    "AWWW...",
+    "Cute choice. Still not the one."
+  ],
+
+  [
+    "NOOO 😭",
+    "That wasn't your gift."
+  ],
+
+  [
+    "SHHH...",
+    "I'm not telling you where it is."
+  ],
+
+  [
+    "WHAT?!",
+    "How did you think this was the one?"
+  ],
+
+  [
+    "WAKE UP 😭",
+    "Wrong box. Try another."
+  ],
+
+  [
+    "THINK...",
+    "Maybe your next choice will be luckier."
+  ],
+
+  [
+    "NICE TRY 😉",
+    "So close... but nope."
+  ]
+
+];
+
+
+let correctGift =
+  Math.floor(
+    Math.random() * 10
+  ) + 1;
+
+let reactionNumber = 0;
+
+
+function createGifts(){
+
+  const grid =
+    document.getElementById(
+      "giftGrid"
+    );
+
+  for(let i=1;i<=10;i++){
+
+    const box =
+      document.createElement(
+        "div"
+      );
+
+    box.className =
+      "gift-box";
+
+    box.innerHTML = `
+
+      <div class="bow left"></div>
+      <div class="bow right"></div>
+
+      <div class="knot"></div>
+
+      <div class="box-lid"></div>
+
+      <div class="box-body"></div>
+
+      <div class="ribbon-v"></div>
+
+      <div class="ribbon-h"></div>
+
+    `;
+
+
+    box.addEventListener(
+      "click",
+      function(){
+
+        openGift(box,i);
+
+      }
+    );
+
+
+    grid.appendChild(box);
+
+  }
+
+}
+
+
+createGifts();
+
+
+function openGift(box,number){
+
+  box.classList.add(
+    "opening"
+  );
+
+
+  if(number === correctGift){
+
+    setTimeout(
+      function(){
+
+        goTo(7);
+
+      },
+      650
+    );
+
+    return;
+
+  }
+
+
+  const index =
+    reactionNumber %
+    reactionFiles.length;
+
+  reactionNumber++;
+
+
+  document.getElementById(
+    "reactionImage"
+  ).src =
+    "reactions/" +
+    reactionFiles[index];
+
+
+  document.getElementById(
+    "wrongTitle"
+  ).innerText =
+    reactions[index][0];
+
+
+  document.getElementById(
+    "wrongText"
+  ).innerText =
+    reactions[index][1];
+
+
+  setTimeout(
+    function(){
+
+      document
+        .getElementById(
+          "wrongModal"
+        )
+        .classList.remove(
+          "hidden"
+        );
+
+    },
+    250
+  );
+
+}
+
+
+/* =====================================================
+   MODALS
+===================================================== */
+
+function closeModal(id){
+
+  document
+    .getElementById(id)
+    .classList.add(
+      "hidden"
+    );
+
+}
+
+
+/* =====================================================
+   FINAL LETTER
+===================================================== */
+
+function openFinalLetter(){
+
+  const modal =
+    document.getElementById(
+      "finalModal"
+    );
+
+  const countdownArea =
+    document.getElementById(
+      "countdownArea"
+    );
+
+  const letterArea =
+    document.getElementById(
+      "letterArea"
+    );
+
+  const counter =
+    document.getElementById(
+      "countdown"
+    );
+
+
+  modal.classList.remove(
+    "hidden"
+  );
+
+  countdownArea.classList.remove(
+    "hidden"
+  );
+
+  letterArea.classList.add(
+    "hidden"
+  );
+
+
+  let number = 3;
+
+  counter.innerText =
+    number;
+
+
+  const timer =
+    setInterval(
+      function(){
+
+        number--;
+
+        if(number > 0){
+
+          counter.innerText =
+            number;
+
+        }else{
+
+          clearInterval(
+            timer
+          );
+
+          countdownArea.classList.add(
+            "hidden"
+          );
+
+          letterArea.classList.remove(
+            "hidden"
+          );
+
+        }
+
+      },
+      850
+    );
+
+}
+
+
+/* =====================================================
+   FINAL GALLERY
+   MUSIC STARTS ONLY HERE
+===================================================== */
+
+function openGallery(){
+
+  document
+    .getElementById(
+      "finalModal"
+    )
+    .classList.add(
+      "hidden"
+    );
+
+
+  const current =
+    document.getElementById(
+      "screen" +
+      currentScreen
+    );
+
+  const gallery =
+    document.getElementById(
+      "screen8"
+    );
+
+
+  current.classList.remove(
+    "active"
+  );
+
+  gallery.classList.add(
+    "active"
+  );
+
+  currentScreen = 8;
+
+
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+
+
+  /* SONG STARTS FROM ZERO HERE */
+
+  music.currentTime = 0;
+  music.volume = 0.40;
+
+
+  music.play()
+    .then(
+      function(){
+
+        musicStarted = true;
+
+      }
+    )
+    .catch(
+      function(){
+
+        document.addEventListener(
+          "click",
+          startFinalMusic,
+          {once:true}
+        );
+
+      }
+    );
+
+}
+
+
+function startFinalMusic(){
+
+  if(musicStarted) return;
+
+  music.currentTime = 0;
+  music.volume = 0.40;
+
+
+  music.play()
+    .then(
+      function(){
+
+        musicStarted = true;
+
+      }
+    )
+    .catch(
+      function(){}
+    );
+
+}
+
+</script>
+
+</body>
+</html>
